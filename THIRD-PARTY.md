@@ -10,7 +10,6 @@ The FlatJack firmware is built with these components. Each is under its own lice
 | ESP-IDF (including FreeRTOS, lwIP, mbedTLS, NimBLE) | Apache-2.0, MIT, BSD and others, as in ESP-IDF | https://github.com/espressif/esp-idf |
 | ESPAsyncWebServer | LGPL-3.0 | https://github.com/ESP32Async/ESPAsyncWebServer |
 | AsyncTCP | LGPL-3.0 | https://github.com/ESP32Async/AsyncTCP |
-| WiFiManager | MIT | https://github.com/tzapu/WiFiManager |
 | ArduinoJson | MIT | https://github.com/bblanchon/ArduinoJson |
 | espMqttClient | MIT | https://github.com/bertmelis/espMqttClient |
 | LVGL (Waveshare build) | MIT | https://github.com/lvgl/lvgl |
