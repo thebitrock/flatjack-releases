@@ -1,18 +1,18 @@
 {
- "version": "1.4.6",
+ "version": "1.4.7",
  "uk": [
-  "Нова сторінка налаштування Wi-Fi трьома мовами",
-  "Точка доступу чекає, доки не оберете мережу",
-  "Сторінка показує нову адресу плати"
+  "Батарея JK з DIP-адресою 0: читання й запис (RS485-1)",
+  "Поруч із хостом JK FlatJack мовчить і слухає шину",
+  "MQTT: без помилок шаблонів у Home Assistant"
  ],
  "en": [
-  "New Wi-Fi setup page in three languages",
-  "The access point waits until a network is chosen",
-  "The page shows the board's new address"
+  "JK battery at DIP address 0: read and write (RS485-1)",
+  "Beside a JK host FlatJack keeps silent and listens",
+  "MQTT: no template errors in Home Assistant"
  ],
  "ru": [
-  "Новая страница настройки Wi-Fi на трёх языках",
-  "Точка доступа ждёт, пока не выбрана сеть",
-  "Страница показывает новый адрес платы"
+  "Батарея JK с DIP-адресом 0: чтение и запись (RS485-1)",
+  "Рядом с хостом JK FlatJack молчит и слушает шину",
+  "MQTT: без ошибок шаблонов в Home Assistant"
  ]
 }
