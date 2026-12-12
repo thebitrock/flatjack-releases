@@ -1,18 +1,18 @@
 {
- "version": "1.4.7",
+ "version": "1.5.0",
  "uk": [
-  "Батарея JK з DIP-адресою 0: читання й запис (RS485-1)",
-  "Поруч із хостом JK FlatJack мовчить і слухає шину",
-  "MQTT: без помилок шаблонів у Home Assistant"
+  "Home Assistant: режим заряджання, ручна уставка, два етапи",
+  "Home Assistant: налаштування й ключі BMS (дозвіл на сторінці)",
+  "Home Assistant: проблеми, енергія за день, діагностика"
  ],
  "en": [
-  "JK battery at DIP address 0: read and write (RS485-1)",
-  "Beside a JK host FlatJack keeps silent and listens",
-  "MQTT: no template errors in Home Assistant"
+  "Home Assistant: charging mode, manual setpoint, two stages",
+  "Home Assistant: BMS settings and switches (allowed on the page)",
+  "Home Assistant: problems, today's energy, diagnostics"
  ],
  "ru": [
-  "Батарея JK с DIP-адресом 0: чтение и запись (RS485-1)",
-  "Рядом с хостом JK FlatJack молчит и слушает шину",
-  "MQTT: без ошибок шаблонов в Home Assistant"
+  "Home Assistant: режим зарядки, ручная уставка, два этапа",
+  "Home Assistant: настройки и ключи BMS (разрешение на странице)",
+  "Home Assistant: проблемы, энергия за день, диагностика"
  ]
 }
