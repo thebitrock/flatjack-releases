@@ -271,9 +271,19 @@ The board can reach a JK-PB BMS over Bluetooth, through the BMS's own module (th
 FlatJack announces itself over MQTT (Home Assistant 2024.12 or newer):
 1. Install an MQTT broker (the Mosquitto add-on) and the MQTT integration.
 2. On the web page, **System → Home Assistant (MQTT)**: the broker as `IP` or `IP:port`, its user and password, **Save**.
-3. The device **FlatJack** appears with the battery (SOC, voltage, current, power, capacity, every cell, temperatures, switches, alarms), the Flatpack (voltage, current, power, mains, temperatures, status), the house load, the charger phase, and controls: automatic charging, battery current, the charge limit and the Flatpack power limit. With several batteries each also has its own device "FlatJack battery N".
+3. The device **FlatJack** appears with the battery (SOC, voltage, current, power, capacity, every cell, temperatures, MOSFETs, alarms), the Flatpack (voltage, current, power, mains, temperatures, status), the house load, the charger phase, and controls: automatic charging, battery current, the charge limit and the Flatpack power limit. With several batteries each also has its own device "FlatJack battery N".
 
-Names follow the device's language. Values go unavailable while their source is silent, so automations never act on stale data. Topics: `flatjack/<id>/state` (every 5 s), `flatjack/<id>/status`, `flatjack/<id>/set/auto|i_max|soc_max|p_max`. Energy (1.2.0): Flatpack, generator, into and from the battery, load, kWh, `total_increasing`, ready for the Energy dashboard. BMS switches are deliberately not in Home Assistant.
+(1.5.0) Much more, on the same device:
+- **Controls:** the charging mode (Off / Keep / Auto / Manual), the manual voltage and current (taken in Manual mode only, as on the web page), two-stage charging; under Configuration the energy correction, the language, **Restart FlatJack** and, on the Waveshare board, the **Firmware** update entity with **Check for updates**.
+- **Sensors:** full capacity, time left, battery temperature, JK's stage, why the charger waits, the Flatpack current limit, the battery current target, the load current, the absorption timer, today's energy (five sensors that start again at midnight), and per battery SOH, full capacity, balancer current, average cell, power, the lifetime charge, heating.
+- **Problems** for automations: BMS alarm (any battery), Flatpack alarm, Flatpack warning, charging held, and an alarm per battery.
+- **Diagnostics:** Wi-Fi signal, uptime, free memory, IP, firmware version, start reason, NTP, a JK host on the RS485 bus, the last BMS write, and **Last command**: the answer to the last command from Home Assistant (`mode: OK`, or why it was refused).
+
+![Home Assistant (MQTT) on the System tab](docs/img/manual/en/web-mqtt.png)
+
+**BMS control from Home Assistant** (1.5.0), the switch under the broker: off by default, and Home Assistant cannot turn it on itself. On, each battery gets under Configuration its **Charge**, **Discharge** and **Balancing** switches, **Float mode**, **Heater enabled**, 22 settings (OVP / UVP and their recovery, SOC 100 % / 0 % voltages, RCV, RFV, RCV time, charge and discharge overcurrent, balancing threshold, start and current, charge / discharge / MOSFET temperatures, heater on / off) and **Set the BMS clock**. The same limits and checks as on the web page apply. Never offered: the capacity (a write resets SOC), wire resistances, calibration, the BMS restart. Turning **Discharge** off cuts the house off the battery.
+
+Names follow the device's language. Values go unavailable while their source is silent, so automations never act on stale data. Topics: `flatjack/<id>/state` (every 5 s), `flatjack/<id>/status`, `flatjack/<id>/cmd` (the answer to the last command), commands `flatjack/<id>/set/auto|i_max|soc_max|p_max|mode|two|man_v|man_i|e_k|lang|restart|ota` and `flatjack/<id>/set/b<N>/<setting>`. The commands of 1.5.0 ignore retained messages. Energy (1.2.0): Flatpack, generator, into and from the battery, load, kWh, `total_increasing`, ready for the Energy dashboard.
 
 ## ESPHome
 
