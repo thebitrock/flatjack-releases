@@ -12,14 +12,14 @@ FlatJack робить із випрямляча <b>Eltek Flatpack2</b> та <b>B
 </p>
 
 <p align="center">
-  <a href="#versions--версії"><img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-2ea44f?style=for-the-badge"></a>
+  <a href="#versions--версії"><img alt="Version 1.5.1" src="https://img.shields.io/badge/version-1.5.1-2ea44f?style=for-the-badge"></a>
   <img alt="Free firmware" src="https://img.shields.io/badge/firmware-free-3c8cdc?style=for-the-badge">
   <img alt="Home Assistant over MQTT" src="https://img.shields.io/badge/Home%20Assistant-MQTT-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Ukrainian, English, Russian" src="https://img.shields.io/badge/UA%20%C2%B7%20EN%20%C2%B7%20RU-6b7a89?style=for-the-badge">
 </p>
 
 <p align="center">
-  <b><a href="#english">English</a></b> &nbsp;·&nbsp; <b><a href="#українська">Українська</a></b> &nbsp;·&nbsp; <b><a href="#versions--версії">⬇️ Download / Завантажити 1.5.0</a></b> &nbsp;·&nbsp; <b><a href="MANUAL.md">📖 Manual</a> / <a href="MANUAL.uk.md">Посібник</a></b> &nbsp;·&nbsp; <a href="LICENSE.md">Licence / Ліцензія</a>
+  <b><a href="#english">English</a></b> &nbsp;·&nbsp; <b><a href="#українська">Українська</a></b> &nbsp;·&nbsp; <b><a href="#versions--версії">⬇️ Download / Завантажити 1.5.1</a></b> &nbsp;·&nbsp; <b><a href="MANUAL.md">📖 Manual</a> / <a href="MANUAL.uk.md">Посібник</a></b> &nbsp;·&nbsp; <a href="LICENSE.md">Licence / Ліцензія</a>
 </p>
 
 ---
@@ -120,7 +120,7 @@ Everything else, with screenshots (BMS settings, charging details, generator, se
 
 ### Put the firmware on the board (once)
 
-You need the file **`flatjack-v1.5.0-waveshare-s3-full.bin`** ([download](v1.5.0/flatjack-v1.5.0-waveshare-s3-full.bin)) and a computer with Windows, macOS or Linux.
+You need the file **`flatjack-v1.5.1-waveshare-s3-full.bin`** ([download](v1.5.1/flatjack-v1.5.1-waveshare-s3-full.bin)) and a computer with Windows, macOS or Linux.
 
 **The easy way, in a browser (Windows, macOS, Linux):**
 
@@ -139,7 +139,7 @@ You need the file **`flatjack-v1.5.0-waveshare-s3-full.bin`** ([download](v1.5.0
 **The command-line way** (any system with Python): `pip install esptool`, then
 
 ```sh
-esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.0-waveshare-s3-full.bin
+esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.1-waveshare-s3-full.bin
 ```
 
 </details>
@@ -157,7 +157,7 @@ esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.0-waveshare-s3-full.bin
 
 ### Bluetooth (optional)
 
-On the web page: **System → Bluetooth → Find a BMS nearby**, then **Add**. Do it while the BMS's cable works, and with the JK phone app closed (the BMS takes one Bluetooth connection at a time). If the cable then stops answering, FlatJack is meant to switch to Bluetooth within seconds and keep charging (new: this switch-over has not been tested on a board yet). Over Bluetooth it only reads; settings are changed over the cable.
+On the web page: **System → Bluetooth → Find a BMS nearby**, then **Add**. Do it while the BMS's cable works, and with the JK phone app closed (the BMS takes one Bluetooth connection at a time). If the cable then stops answering, FlatJack is meant to switch to Bluetooth within seconds and keep charging (new: this switch-over has not been tested on a board yet). While the cable is silent, settings and switches are written over Bluetooth too (1.5.1).
 
 ### Updates
 
@@ -297,7 +297,7 @@ Flatpack, батарея (через свою BMS) та інвертор сид�
 
 ### Прошивка плати (один раз)
 
-Потрібен файл **`flatjack-v1.5.0-waveshare-s3-full.bin`** ([завантажити](v1.5.0/flatjack-v1.5.0-waveshare-s3-full.bin)) і комп'ютер з Windows, macOS або Linux.
+Потрібен файл **`flatjack-v1.5.1-waveshare-s3-full.bin`** ([завантажити](v1.5.1/flatjack-v1.5.1-waveshare-s3-full.bin)) і комп'ютер з Windows, macOS або Linux.
 
 **Найпростіше, у браузері (Windows, macOS, Linux):**
 
@@ -316,7 +316,7 @@ Flatpack, батарея (через свою BMS) та інвертор сид�
 **Через командний рядок** (будь-яка система з Python): `pip install esptool`, далі
 
 ```sh
-esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.0-waveshare-s3-full.bin
+esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.1-waveshare-s3-full.bin
 ```
 
 </details>
@@ -334,7 +334,7 @@ esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.0-waveshare-s3-full.bin
 
 ### Bluetooth (за бажанням)
 
-На вебсторінці: **Система → Bluetooth → Знайти BMS поруч**, потім **Додати**. Робіть це, поки кабель BMS працює, і закрийте застосунок JK на телефоні (BMS приймає одне Bluetooth-з'єднання за раз). Якщо потім кабель перестане відповідати, FlatJack має за кілька секунд перейти на Bluetooth і заряджати далі (нове: цей перехід на платі ще не перевірений). Через Bluetooth він лише читає; налаштування змінюються через кабель.
+На вебсторінці: **Система → Bluetooth → Знайти BMS поруч**, потім **Додати**. Робіть це, поки кабель BMS працює, і закрийте застосунок JK на телефоні (BMS приймає одне Bluetooth-з'єднання за раз). Якщо потім кабель перестане відповідати, FlatJack має за кілька секунд перейти на Bluetooth і заряджати далі (нове: цей перехід на платі ще не перевірений). Поки кабель мовчить, налаштування й ключі записуються й через Bluetooth (1.5.1).
 
 ### Оновлення
 
@@ -375,6 +375,23 @@ esptool.py --chip esp32s3 write_flash 0x0 flatjack-v1.5.0-waveshare-s3-full.bin
 ---
 
 ## Versions / Версії
+
+### 1.5.1
+
+- BMS settings and switches are written over Bluetooth too
+- While the cable is silent or a JK host has the bus: Bluetooth
+- Fixed: Flatpack fallback 43.2 V from boot, MQTT never stalls
+
+- Налаштування й ключі BMS записуються й через Bluetooth
+- Коли кабель мовчить або на шині хост JK: запис через Bluetooth
+- Виправлено: резерв Flatpack 43,2 В з запуску, MQTT не гальмує
+
+| | Update / Оновлення | First flash over USB / Перше прошивання через USB |
+|---|---|---|
+| Waveshare ESP32-S3-Touch-LCD-5B | [flatjack-v1.5.1-waveshare-s3.bin](v1.5.1/flatjack-v1.5.1-waveshare-s3.bin) | [flatjack-v1.5.1-waveshare-s3-full.bin](v1.5.1/flatjack-v1.5.1-waveshare-s3-full.bin) |
+| ESP32 DevKit | [flatjack-v1.5.1.bin](v1.5.1/flatjack-v1.5.1.bin) | [flatjack-v1.5.1-full.bin](v1.5.1/flatjack-v1.5.1-full.bin) |
+
+LGPL relinking kit / Набір для перезбирання (LGPL): [flatjack-v1.5.1-relink.zip](v1.5.1/flatjack-v1.5.1-relink.zip) · [how to use / як користуватися](RELINK.md)
 
 ### 1.5.0
 

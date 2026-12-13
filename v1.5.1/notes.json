@@ -1,0 +1,18 @@
+{
+ "version": "1.5.1",
+ "uk": [
+  "Налаштування й ключі BMS записуються й через Bluetooth",
+  "Коли кабель мовчить або на шині хост JK: запис через Bluetooth",
+  "Виправлено: резерв Flatpack 43,2 В з запуску, MQTT не гальмує"
+ ],
+ "en": [
+  "BMS settings and switches are written over Bluetooth too",
+  "While the cable is silent or a JK host has the bus: Bluetooth",
+  "Fixed: Flatpack fallback 43.2 V from boot, MQTT never stalls"
+ ],
+ "ru": [
+  "Настройки и ключи BMS записываются и по Bluetooth",
+  "Когда кабель молчит или на шине хост JK: запись по Bluetooth",
+  "Исправлено: резерв Flatpack 43,2 В с запуска, MQTT не тормозит"
+ ]
+}

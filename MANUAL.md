@@ -57,7 +57,7 @@ Five tabs, chosen with the icons on the left: home, battery, charging, history (
 
 <img src="docs/img/manual/en/screen-home-f.png" alt="Home: no battery" width="49%">
 
-**Battery tab.** Three views: **General** (voltage, current, temperature, capacity, SOH, cycles), **Cells** (a 4×4 grid; the highest cell orange, the lowest blue; tap **Cells** again for cells 17–32), **Switches** (1.4.0: the BMS's charge, discharge and balancing switches; a tap asks first and says what follows, and **Yes** writes it to the BMS as the web page's switches do; over Bluetooth they are only shown). With 2 or more batteries a chip beside the views shows "1 of 2": tap it for the next battery. The footer says what the battery's switches do (charge off, discharge off, heating, balancing) and the MOSFET and Flatpack temperatures (orange above 65 °C).
+**Battery tab.** Three views: **General** (voltage, current, temperature, capacity, SOH, cycles), **Cells** (a 4×4 grid; the highest cell orange, the lowest blue; tap **Cells** again for cells 17–32), **Switches** (1.4.0: the BMS's charge, discharge and balancing switches; a tap asks first and says what follows, and **Yes** writes it to the BMS as the web page's switches do; over the cable or, while it is silent, over Bluetooth). With 2 or more batteries a chip beside the views shows "1 of 2": tap it for the next battery. The footer says what the battery's switches do (charge off, discharge off, heating, balancing) and the MOSFET and Flatpack temperatures (orange above 65 °C).
 
 <p>
 <img src="docs/img/manual/en/screen-bat-a.png" alt="Battery: general" width="32%">
@@ -220,7 +220,7 @@ On the **BMS** tab, tap a row, type the value and press **Write**. FlatJack writ
 - **(1.0.0) Functions:** heating, temperature sensors off (with a warning), display always on, smart sleep, PCL off, timed data logging, dry contact pulsing, discharge OCP 2. Float mode is writable here and in Charge.
 - **(1.0.0) Signals:** what turns on the BMS's buzzer and its two dry contacts (DRY1, DRY2): one of 15 sources (cell over/under-voltage, temperatures, SOC, current, …) with a threshold and a release value, written in the source's unit: °C for temperatures, % for SOC, mV, mA.
 - **(1.0.0) Links between cells:** the resistance of each busbar between cells, in mΩ, which the BMS uses to correct cell voltages under current.
-- Over **Bluetooth** settings are read only; writes need the cable. With the JK app open over Bluetooth the cable link can be disturbed for minutes (Hold, then charging resumes).
+- Settings are written over the cable while it answers, otherwise over **Bluetooth** (1.5.1). With the JK app open over Bluetooth the cable link can be disturbed for minutes (Hold, then charging resumes).
 
 ## Calibration and BMS commands (1.0.0)
 
@@ -262,7 +262,7 @@ The board can reach a JK-PB BMS over Bluetooth, through the BMS's own module (th
 - **Pairing:** **System → Bluetooth → Find a BMS nearby → Add**, or on the screen **Settings → Connection → Bluetooth → Find a BMS → Add** (1.4.0). Up to 3. Add a BMS while its cable answers: otherwise FlatJack can't tell which wired battery it is. Close the JK app first: a BMS takes one Bluetooth connection at a time.
 - **A spare for the cable:** while the cable answers, Bluetooth stays off. If the cable is silent for 5 s, FlatJack connects over Bluetooth and keeps charging from it; once the cable has answered again for 30 s, Bluetooth is let go. *New: this switch-over has not been tested on a board yet.*
 - **A battery without a cable** works over Bluetooth alone (tested: read, charged to Full, reconnects by itself after restarts).
-- **Read only** over Bluetooth: switches and settings need the cable.
+- **Writes over Bluetooth** (1.5.1): while the cable is silent, or with a battery that has no cable, switches and settings are written over Bluetooth, with the same checks as over the cable. The BMS beeps twice at each write (the write, then FlatJack reading the settings back). With a JK host battery on the RS485 bus FlatJack sends nothing on the cable, so pair the batteries over Bluetooth to change their settings from FlatJack.
 - While FlatJack is connected to a BMS, the JK app can't connect to it. With a working cable Bluetooth is off, so the app works then.
 - **Forget** on a battery that has no cable removes that battery too.
 
